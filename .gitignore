@@ -7,3 +7,5 @@ out/
 !.env.example
 artifacts/
 .next-deploy-check/
+.vercel
+.env*

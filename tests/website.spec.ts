@@ -25,81 +25,144 @@ for (const [width, height] of [
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator(".hs-stage")).toBeVisible();
-    await expect(page.locator(".hs-rig").first()).toBeVisible();
+    await page.waitForSelector("html[data-cloth-live]", { state: "attached" });
     await page.screenshot({ path: `artifacts/qa-${width}-hero.png` });
     expect(
-      await page
-        .locator('a[href^="#"]')
-        .evaluateAll((links) =>
-          links
-            .filter(
-              (link) =>
-                document.querySelectorAll(link.getAttribute("href")!).length !==
-                1,
-            )
-            .map((link) => link.getAttribute("href")),
-        ),
+      await page.locator('a[href*="#"]').evaluateAll((links) =>
+        links
+          .map((link) => new URL((link as HTMLAnchorElement).href))
+          .filter((url) => url.pathname === location.pathname)
+          .map((url) => url.hash)
+          .filter((hash) => document.querySelectorAll(hash).length !== 1),
+      ),
     ).toEqual([]);
-    for (const id of ["sessions", "approach", "about", "contact"]) {
+    for (const id of [
+      "meaning",
+      "practices",
+      "breathe",
+      "girija",
+      "begin",
+      "book",
+      "questions",
+    ]) {
       await page.locator(`#${id}`).scrollIntoViewIfNeeded();
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
+        `#${id} fits the width`,
       ).toBe(true);
     }
-    await page.screenshot({ path: `artifacts/qa-${width}-form.png` });
-    if (width <= 900) {
-      await page.getByRole("button", { name: "Open navigation" }).click();
+    // The gold border belongs to the cloth. No words may sit on it.
+    expect(
+      await page.locator("[data-cloth]").evaluateAll((cloths) => {
+        const band = Math.round(
+          Math.min(118, Math.max(72, innerHeight * 0.135)),
+        );
+        return cloths.flatMap((cloth) => {
+          const edge = cloth.getBoundingClientRect().bottom - band;
+          return [...cloth.querySelectorAll("h1, h2, p, a, button")]
+            .filter((el) => el.getBoundingClientRect().bottom > edge + 1)
+            .map((el) => el.textContent);
+        });
+      }),
+    ).toEqual([]);
+    if (width < 1088) {
+      const menu = page.getByRole("button", { name: "Menu" });
+      await menu.click();
       await page.keyboard.press("Escape");
-      await expect(
-        page.getByRole("button", { name: "Open navigation" }),
-      ).toBeFocused();
-      await page.getByRole("button", { name: "Open navigation" }).click();
-      await page
-        .getByRole("navigation", { name: "Mobile navigation", exact: true })
-        .getByRole("link", { name: "The practice" })
-        .click();
-      await expect(
-        page.getByRole("navigation", {
-          name: "Mobile navigation",
-          exact: true,
-        }),
-      ).toHaveCount(0);
+      await expect(menu).toBeFocused();
+      await menu.click();
+      const nav = page.getByRole("navigation", { name: "Menu" });
+      await nav.getByRole("link", { name: "Questions" }).click();
+      await expect(nav).toHaveCount(0);
     } else {
       await page
-        .getByRole("navigation", { name: "Main navigation", exact: true })
-        .getByRole("link", { name: "The practice" })
+        .getByRole("navigation", { name: "Main" })
+        .getByRole("link", { name: "Questions" })
         .click();
     }
-    await expect(page.locator("#sessions-heading")).toBeInViewport();
-    expect(
-      await page
-        .locator("#sessions")
-        .evaluate((el) => el.getBoundingClientRect().top),
-    ).toBeGreaterThanOrEqual(80);
+    const heading = page.locator("#questions-heading");
+    await expect(heading).toBeInViewport();
+    const header = await page.locator(".site-header").boundingBox();
+    expect((await heading.boundingBox())!.y).toBeGreaterThan(header!.height);
     expect(errors).toEqual([]);
   });
 }
 
-test("practice details preserve enquiry topic and keyboard operation", async ({
+test("photographs load, lead to their practice, and are credited", async ({
   page,
 }) => {
   await page.goto("/");
-  for (const id of ["regular", "prenatal", "postnatal"]) {
-    const details = page.locator(`#session-${id} details`);
-    await details.locator("summary").focus();
-    await page.keyboard.press("Enter");
-    await expect(details).toHaveAttribute("open", "");
-    await details.getByRole("link").click();
-    await expect(
-      page.getByLabel("What would you like to talk about?"),
-    ).toHaveValue(id);
-    await details.locator("summary").click();
-    await expect(details).not.toHaveAttribute("open", "");
+  const photos = page.locator(".photo img");
+  await expect(photos).toHaveCount(7);
+  for (const photo of await photos.all()) {
+    await photo.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
   }
-  expect(await page.locator('a[href^="tel:"]').count()).toBe(0);
+  await page.getByRole("link", { name: "Expecting a baby" }).click();
+  await expect(page.locator("#prenatal-heading")).toBeInViewport();
+  const credit = page.locator(".made-by");
+  await expect(credit).toHaveText("Made with love by Aspergrid.com");
+  await expect(credit.getByRole("link")).toHaveAttribute(
+    "href",
+    "https://aspergrid.com",
+  );
+  await page.getByRole("link", { name: "Photographs" }).click();
+  await expect(page.locator("#photographs")).toBeInViewport();
+});
+
+test("a photograph still loads after an earlier visitor left at once", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  const files = await page
+    .locator(".photo source, .photo img")
+    .evaluateAll((all) => [
+      ...new Set(
+        all.flatMap((node) =>
+          node
+            .getAttribute("srcset")!
+            .split(", ")
+            .map((entry) => entry.split(" ")[0]),
+        ),
+      ),
+    ]);
+  expect(files.length).toBeGreaterThan(40);
+  await page.evaluate(
+    (urls) =>
+      Promise.all(
+        urls.map((url, i) =>
+          fetch(url, {
+            cache: "no-store",
+            signal: AbortSignal.timeout(2 + ((i * 7) % 40)),
+          }).catch(() => {}),
+        ),
+      ),
+    files,
+  );
+  for (const file of files) {
+    const response = await request.get(file, { timeout: 5000 });
+    expect(response.status(), file).toBe(200);
+    expect(response.headers()["cache-control"], file).toContain("immutable");
+  }
+});
+
+test("choosing a word in the verse shows its meaning", async ({ page }) => {
+  await page.goto("/");
+  const word = page.getByRole("button", { name: "वन्दे" });
+  await word.focus();
+  await page.keyboard.press("Enter");
+  await expect(word).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".verse-gloss")).toHaveText(
+    "vande means “I bow to”.",
+  );
+  await expect(page.locator(".verse-english [data-lit]")).toHaveText(
+    "I bow to",
+  );
 });
 
 for (const width of [1440, 360]) {
@@ -107,14 +170,20 @@ for (const width of [1440, 360]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
+    // Text over the cloth is judged against the still, which axe can read.
     await page.goto("/");
     for (const summary of await page.locator("summary").all())
       await summary.click();
     await page.getByRole("button", { name: "Send to Girija" }).click();
-    const result = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .analyze();
+    const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+    const result = await new AxeBuilder({ page }).withTags(tags).analyze();
     expect(result.violations).toEqual([]);
+    if (width === 360) {
+      await page.goto("/share");
+      await page.getByRole("button", { name: "Send to Girija" }).click();
+      const share = await new AxeBuilder({ page }).withTags(tags).analyze();
+      expect(share.violations).toEqual([]);
+    }
   });
 }
 
@@ -160,11 +229,21 @@ test("privacy and custom 404 have metadata, accessible content and email route",
   ).toEqual([]);
 });
 
-test("direct contact fragments land below the header", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto("/#contact");
-  await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator("#contact-heading")).toBeInViewport();
+test("the invitation page works but stays out of search", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/share");
+  await expect(page).toHaveTitle("Share a few words | Vagartha Yoga");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    "noindex, nofollow",
+  );
+  expect(await (await request.get("/sitemap.xml")).text()).not.toContain(
+    "/share",
+  );
+  await page.goto("/");
+  await expect(page.locator('a[href*="/share"]')).toHaveCount(0);
 });
 
 test("security, canonical, social metadata, sitemap and robots", async ({
@@ -209,6 +288,9 @@ test("security, canonical, social metadata, sitemap and robots", async ({
     "/favicon.ico",
     "/apple-touch-icon.png",
     "/social-card.png",
+    "/cloth/wide.webp",
+    "/cloth/tall.webp",
+    "/cloth/border.webp",
   ])
     expect((await request.get(path)).status()).toBe(200);
   const redirect = await request.get("/test?hello=world", {

@@ -7,23 +7,20 @@ export const metadata: Metadata = {
 };
 export default function NotFound() {
   return (
-    <main className="simple-page container">
+    <main className="simple-page">
       <Brand />
-      <p className="eyebrow">404 / Page not found</p>
-      <h1>
-        This page
-        <br />
-        <em>isn’t here.</em>
-      </h1>
+      <h1>This page isn’t here.</h1>
       <p>
-        The link may have changed. You can return to the practice page or write
-        to Girija.
+        The link may have changed. You can go back to the home page or write to
+        Girija.
       </p>
-      <div className="error-actions">
+      <div className="actions">
         <Link className="button" href="/">
           Back to Vagartha Yoga
         </Link>
-        <a href="mailto:vagarthayoga@gmail.com">Email Girija</a>
+        <a className="link" href="mailto:vagarthayoga@gmail.com">
+          Email Girija
+        </a>
       </div>
     </main>
   );

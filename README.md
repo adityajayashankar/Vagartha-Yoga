@@ -11,6 +11,8 @@ npm test
 npm run build
 ```
 
+The page is one live piece of cloth: see [design](docs/design-review.md) and [artwork](docs/artwork.md). To collect testimonials, see [student words](docs/student-words.md). To add an article or check a claim, see [sources](docs/sources.md).
+
 Local development: http://localhost:3000. Production requires a Node server; static export was removed to support the enquiry endpoint, optimized images and request-specific security headers.
 
 Deployment target: **AWS EC2 with Caddy**. No deployment has been performed.
@@ -18,6 +20,6 @@ See [deployment instructions](docs/deployment.md), [design review](docs/design-r
 
 Copy .env.example to .env.local for development. The enquiry adapter currently uses Resend, a verified sending address and a server-only API key. The recipient is always vagarthayoga@gmail.com. Missing configuration is an error, with an email fallback; it never produces a simulated success.
 
-No runtime or development dependencies were added. Existing image/font/test tools are reused. Runtime code for the old GSAP/pixel-world presentation is retained but not imported.
+The older handscroll and pixel-world presentations are retained but not imported.
 
-`website-plan.txt` and `improvement.txt` are historical briefs. The production design brief supersedes their palette, motion and static-export requirements.
+`website-plan.txt` and `improvement.txt` are historical briefs. The current design supersedes their palette, motion and static-export requirements.

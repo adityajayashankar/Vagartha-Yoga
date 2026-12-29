@@ -12,8 +12,10 @@
     "postbuild": "node scripts/prepare-standalone.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/anek-latin": "^6.0.0",
     "@fontsource/cormorant-garamond": "^5.3.0",
     "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/gotu": "^6.0.0",
     "gsap": "^3.14.2",
     "lucide-react": "^0.468.0",
     "next": "^16.2.1",

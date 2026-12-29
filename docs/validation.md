@@ -1,5 +1,41 @@
 # Validation record
 
+## 26 December 2026: meditation, breathing and reading
+
+Checked locally on Windows, against a production build. Nothing was deployed.
+
+| Check | Result |
+| --- | --- |
+| Production build, lint, typecheck | Pass. |
+| Automated suite | 93 of 93 pass, twice, each time from a cold start. |
+| New pages | Twelve pages at six widths from 320 to 1920px: no sideways scrolling, no words on the gold border, every link on the site answers. Axe finds no WCAG 2.2 AA violations, with everything open and during a sitting. |
+| The sitting | Runs its full 20 minutes on a simulated clock. The bell is set for the start and three strokes at the end. Nobody has listened to it yet. |
+| Photographs that never loaded | Found and fixed. The Next.js 16.3.6 image optimizer shares the visitor's connection with its own file read, so a visitor leaving within about 40 ms left that size hanging for everyone until a restart: 47 of 72 sizes in a test. This explains the timeouts of 25 December. Sizes are now plain files; 80 of 80 survive the same test. |
+| Photo weight on a phone | About 170 KB for the whole home page, 80 KB for meditation. |
+| Scrolling | 60 frames a second on this laptop at phone and desktop size. No frame took longer than 33 ms. |
+
+Not checked: a real phone, Safari, Firefox, and the bell on a locked or silent phone. No clinician has reviewed the health advice.
+
+## 25 December 2026: the cloth redesign
+
+Checked locally on Windows, against a production build. Nothing was deployed and no real email or WhatsApp message was sent.
+
+| Check | Result |
+| --- | --- |
+| Production build, lint, typecheck | Pass. |
+| Automated suite | 61 of 61 pass, twice in a row. An earlier run had one page load and one photo time out; it could not be reproduced. |
+| Layout | Nine widths from 360 to 1920px: no sideways scrolling, no text on the gold border, every in-page link lands below the header. |
+| Accessibility | Axe finds no WCAG 2.2 AA violations on the home page (1440 and 360px, everything open, errors showing) or on `/share` (360px). Axe cannot judge text over the live cloth, so that was measured from screenshots: at least 8.9:1. |
+| Without motion, WebGL or JavaScript | Words, a still cloth and the WhatsApp link all remain. |
+| Hours in India | Checked for seven time zones, including daylight saving and changes of day. |
+| Start-up, first visit | Longest block on the page fell from 7.0 s to 0.3 s on this laptop; the cloth's own work is about 0.1 s at a time. |
+| Photographs | About 120 KB on a computer and 150 KB on a phone. Every request answered within 0.7 s on an empty cache. |
+| Scrolling | 60 frames a second on this laptop. With the processor slowed four times, the slowest 5% of frames took 33 ms. |
+
+Not checked: a real phone, Safari, Firefox, real email delivery, and Lighthouse.
+
+## 30 September 2026: the previous design
+
 Validation performed locally on 30 September 2026. No deployment or live email was sent.
 
 | Check | Result |

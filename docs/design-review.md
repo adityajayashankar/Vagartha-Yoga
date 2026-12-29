@@ -1,4 +1,30 @@
-# Vagartha Yoga production design review
+# Design
+
+## One piece of cloth (December 2026, current)
+
+*Sutra* means thread. The page is one length of ivory handloom with a gold temple border and a rani-pink edge, drawn live in the browser. It breathes, gives under a finger, and changes shape with the practice on screen: drawn taut for regular yoga, resting over a round form for prenatal, hung like a sari cradle for postnatal. Sanskrit words are woven into it in gold.
+
+- **Name:** *vagartha* is a word and its meaning, inseparable, from the first verse of Kalidasa's Raghuvamsha. The page tells that story once, with the verse to explore word by word.
+- **Colour:** jasmine `#fffefb`, mul `#faf5ea`, thread `#e4d6b8`, zari `#86621a`, jamun `#3a1031` for text, rani `#b0125a` for actions.
+- **Type:** Gotu for display (Devanagari and Latin in one hand) and Anek Latin for reading. Both are by Ek Type, Mumbai, and are served from this site.
+- **Rules:** words never sit on gold; small gold text never sits on the cloth, where a fold can darken behind it; white sheets are hemmed with a dashed stitch; numbers appear only where there is a real sequence.
+- **Photographs:** stock, warm and quiet, one shared grade, hemmed with the border's temple teeth. Hands, cloth and flowers before faces, and never beside Girija's name.
+- **Motion:** photographs let down hem first as they are scrolled to, the cloth, the weaving of each word and the breathing exercise. It stops for reduced motion, when out of view, and with "Hold the cloth still" in the footer.
+
+**Meditation, breathing and reading.** Each page opens on cloth with its own word: *kas tvam* (who are you?) for meditation, *shvasa* (breath), *grantha* (book), and one word for each article. The meditation page closes on *tat tvam asi* (you are that), which answers its first word. During a sitting the screen goes dark and the cloth stops. The voice is "we", unsigned. Meditation is free reading, not a bookable class.
+
+Owner decisions: white and cream, no kolam (that is Aspergrid's own theme), no photographs of Girija, WhatsApp before email, fees only on enquiry, no certificate scans, testimonials only from real students, and customer login later, with the admin panel.
+
+### Still to confirm with Girija
+
+- Every practice step and article, and the pregnancy article above all. See [sources](sources.md).
+- The wording of the "Girija Jayashankar" section, and the Sanskrit glosses.
+- That "early mornings, mornings, afternoons, evenings" covers the hours she teaches.
+- `@yogawithgirija` is a private Instagram account, so the footer link opens a locked profile.
+
+---
+
+# Earlier direction (September 2026, superseded)
 
 ## Audit
 - Repetitive self-care slogans obscured concrete class information.

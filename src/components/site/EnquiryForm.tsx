@@ -8,7 +8,6 @@ import {
   useSyncExternalStore,
   type FormEvent,
 } from "react";
-import { ArrowRight } from "lucide-react";
 import {
   enquiryMailto,
   practiceOptions,
@@ -252,7 +251,6 @@ export default function EnquiryForm() {
         disabled={!ready || status === "sending"}
       >
         {status === "sending" ? "Sending your message…" : "Send to Girija"}
-        <ArrowRight size={18} aria-hidden="true" />
       </button>
       <p className="sr-only" role="status">
         {status === "sending" ? "Sending your message. Please wait." : ""}

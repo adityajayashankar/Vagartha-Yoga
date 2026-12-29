@@ -5,7 +5,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   output: "standalone",
   distDir: process.env.NEXT_DIST_DIR || ".next",
-  images: { formats: ["image/avif", "image/webp"] },
+  // Photo sizes are made ahead of time; see src/components/site/Photo.tsx.
+  images: { unoptimized: true },
   async redirects() {
     return [
       {

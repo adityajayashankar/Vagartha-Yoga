@@ -1,115 +1,168 @@
-import { ArrowRight, Plus } from "lucide-react";
-import { Lotus, TextLink } from "./Elements";
-import { faqs, sessions } from "./content";
-import EnquiryForm from "./EnquiryForm";
+import Link from "next/link";
+import { jasmine, lamp, loom, room } from "@/photos";
+import { Woven } from "./Elements";
+import Photo from "./Photo";
+import ScrollText from "./ScrollText";
+import Verse from "./Verse";
+import { faqs, steps, testimonials } from "./content";
 
-export function Services() {
+export function Name() {
   return (
     <section
-      className="sessions-section section-space container"
-      id="sessions"
-      aria-labelledby="sessions-heading"
+      className="panel name"
+      id="meaning"
+      aria-labelledby="meaning-heading"
     >
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow">01 / The practice</p>
-          <h2 id="sessions-heading">
-            Where are you
-            <br />
-            <em>starting from?</em>
-          </h2>
-        </div>
-        <p>
-          Choose the practice you would like to talk about. Every option is
-          taught online, one to one.
+      <div className="wrap">
+        <h2 id="meaning-heading">A word and its meaning are never apart.</h2>
+        <p className="lead">
+          That is what <i lang="sa-Latn">vāgartha</i> means. It opens a poem
+          Kalidasa wrote some 1,500 years ago, in which he bows to Parvati and
+          Shiva, as inseparable as a word and what it says.
         </p>
-      </div>
-      <div className="session-list">
-        {sessions.map((session, i) => (
-          <article
-            className="session-row"
-            id={`session-${session.id}`}
-            key={session.id}
-          >
-            <span className="session-number" aria-hidden="true">
-              0{i + 1}
-            </span>
-            <div className="session-title">
-              <h3>{session.title}</h3>
-              <p className="small-label">{session.audience}</p>
-            </div>
-            <div className="session-description">
-              <p>{session.description}</p>
-              <details className="session-details">
-                <summary>
-                  About {session.title.toLowerCase()}
-                  <Plus size={17} aria-hidden="true" />
-                </summary>
-                <div>
-                  <p>{session.detail}</p>
-                  <a
-                    className="text-link"
-                    href="#contact"
-                    data-practice={session.id}
-                  >
-                    Ask about {session.title.toLowerCase()}
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </a>
-                </div>
-              </details>
-            </div>
-          </article>
-        ))}
+        <Verse />
+        <div className="thread">
+          <figure>
+            <Photo
+              src={loom}
+              alt="A wooden shuttle resting on white cotton, half woven on a handloom."
+              sizes="(max-width: 48rem) 90vw, 32rem"
+            />
+            <figcaption>
+              <i lang="sa-Latn">sūtra</i> is Sanskrit for thread, as in
+              Patanjali’s Yoga Sutras. It is why this page is made of cloth.
+            </figcaption>
+          </figure>
+          <ScrollText>
+            In yoga, the posture is the word. How it feels in your body is the
+            meaning. A video can show you the posture. A teacher who is watching
+            only you can help you find the rest.
+          </ScrollText>
+        </div>
       </div>
     </section>
   );
 }
 
-export function About() {
+/** The way in to the free pages on meditation, breathing and reading. */
+export function Why() {
   return (
-    <section
-      className="about section-space container"
-      id="about"
-      aria-labelledby="about-heading"
-    >
-      <div className="teacher-folio" id="experience">
-        <div className="folio-top">
-          <Lotus />
-          <span>VAGARTHA YOGA</span>
+    <section className="panel" aria-labelledby="why-heading">
+      <div className="wrap why">
+        <div>
+          <h2 id="why-heading">
+            Thousands of people will tell you to meditate. Nobody tells you why.
+          </h2>
+          <p className="lead">
+            There is only one you, in this life, in this skin, in this mind. We
+            think you should meet. All it takes is 20 minutes and a nose.
+          </p>
+          <ul className="doors">
+            <li>
+              <Link href="/meditation">Why meditate, and how to begin</Link>
+            </li>
+            <li>
+              <Link href="/breathing">
+                Six breaths to practise with the cloth
+              </Link>
+            </li>
+            <li>
+              <Link href="/reading">Short articles and free old books</Link>
+            </li>
+          </ul>
         </div>
-        <p className="folio-name">
-          Girija
-          <br />
-          <em>Jayashankar</em>
+        <Photo
+          src={lamp}
+          alt="A small clay lamp burning with one tall, steady flame."
+          sizes="(max-width: 48rem) 90vw, 30rem"
+        />
+      </div>
+    </section>
+  );
+}
+
+export function Teacher() {
+  return (
+    <section className="teacher" id="girija" aria-labelledby="girija-heading">
+      <div className="teacher-cloth" data-cloth="loose">
+        <Woven>गिरिजा</Woven>
+      </div>
+      <div className="teacher-text">
+        <h2 id="girija-heading">Girija Jayashankar</h2>
+        <p>
+          Girija means “born of the mountain”. It is one of Parvati’s names, the
+          same Parvati that Kalidasa bows to.
         </p>
-        <p className="folio-role">Yoga instructor · PGDYT</p>
-        <div className="folio-bottom">
-          <span className="folio-years">20+</span>
-          <span>
-            years of professional
-            <br />
-            teaching experience
-          </span>
+        <p>
+          She has taught yoga professionally for more than 20 years, and has
+          guided hundreds of people through pregnancy and the months after
+          birth.
+        </p>
+        <p>
+          She teaches one student at a time. You’ll meet her in your free class,
+          which is the best way to judge any teacher.
+        </p>
+        <dl>
+          <div>
+            <dt>Teaching</dt>
+            <dd>More than 20 years</dd>
+          </div>
+          <div>
+            <dt>Training</dt>
+            <dd>PGDYT, Post Graduate Diploma in Yoga Therapy</dd>
+          </div>
+          <div>
+            <dt>Students in</dt>
+            <dd>India, the UAE, Canada and the USA</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+export function Testimonials() {
+  if (!testimonials.length) return null;
+  return (
+    <section className="panel" aria-labelledby="words-heading">
+      <div className="wrap">
+        <h2 id="words-heading">In their own words</h2>
+        <div className="quotes">
+          {testimonials.map((entry) => (
+            <figure key={entry.name + entry.city}>
+              <blockquote>
+                <p>{entry.words}</p>
+              </blockquote>
+              <figcaption>
+                {entry.name}, {entry.city}. {entry.practice}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
-      <div className="about-copy">
-        <p className="eyebrow">03 / Meet your teacher</p>
-        <h2 id="about-heading">
-          Hello,
-          <br />
-          <em>I’m Girija.</em>
-        </h2>
-        <p>
-          I teach personal online yoga, including prenatal and postnatal
-          practice. I have been teaching professionally for more than 20 years.
-        </p>
-        <p>
-          We can start by talking about what brings you to yoga. You might be
-          trying it for the first time, coming back after a break, or looking
-          for guidance during a change in your life.
-        </p>
-        <p>Tell me where you are starting. We can take it from there.</p>
-        <TextLink href="#contact">Write to Girija</TextLink>
+    </section>
+  );
+}
+
+export function Begin() {
+  return (
+    <section className="panel begin" id="begin" aria-labelledby="begin-heading">
+      <Photo
+        className="photo-wide"
+        src={room}
+        alt="A woman rests in child’s pose on a mat, in a plain white room."
+        sizes="100vw"
+      />
+      <div className="wrap">
+        <h2 id="begin-heading">How it begins</h2>
+        <ol>
+          {steps.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.copy}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -118,62 +171,23 @@ export function About() {
 export function Questions() {
   return (
     <section
-      className="questions section-space container"
+      className="panel questions"
+      id="questions"
       aria-labelledby="questions-heading"
     >
-      <div>
-        <p className="eyebrow">Before your first class</p>
-        <h2 id="questions-heading">
-          A few practical
-          <br />
-          <em>questions.</em>
-        </h2>
-      </div>
-      <div className="faq-list">
-        {faqs.map((faq) => (
-          <details key={faq.question}>
-            <summary>
-              {faq.question}
-              <Plus size={18} aria-hidden="true" />
-            </summary>
-            <p>{faq.answer}</p>
-          </details>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-export function Contact() {
-  return (
-    <section
-      className="contact-section section-space"
-      id="contact"
-      aria-labelledby="contact-heading"
-    >
-      <div className="container contact-layout" id="book">
-        <div className="contact-copy">
-          <p className="eyebrow">04 / Let’s talk</p>
-          <h2 id="contact-heading">
-            Tell me a little
-            <br />
-            <em>about yourself.</em>
-          </h2>
-          <p>
-            Ask about a class, or send a question. Your message goes to Girija
-            at{" "}
-            <a href="mailto:vagarthayoga@gmail.com">vagarthayoga@gmail.com</a>.
-          </p>
-          <p className="contact-note">
-            Include your time zone if you would like to discuss a time. Sending
-            this form does not reserve a class.
-          </p>
-          <div className="contact-regions">
-            <span className="small-label">Teaching online across</span>
-            <p>India · UAE · Canada · USA</p>
-          </div>
+      <div className="wrap">
+        <div className="questions-side">
+          <h2 id="questions-heading">Before you ask</h2>
+          <Photo src={jasmine} alt="" sizes="(max-width: 48rem) 90vw, 26rem" />
         </div>
-        <EnquiryForm />
+        <div>
+          {faqs.map((faq) => (
+            <details key={faq.question}>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

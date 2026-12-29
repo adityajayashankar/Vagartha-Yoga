@@ -6,22 +6,19 @@ export default function ErrorPage({
   retry: () => void;
 }) {
   return (
-    <main className="simple-page container">
-      <p className="eyebrow">Vagartha Yoga</p>
-      <h1>
-        We couldn’t
-        <br />
-        <em>load this page.</em>
-      </h1>
+    <main className="simple-page">
+      <h1>We couldn’t load this page.</h1>
       <p>
         Please try once more. If you were making an enquiry, you can email
         Girija directly.
       </p>
-      <div className="error-actions">
+      <div className="actions">
         <button className="button" onClick={retry}>
           Try again
         </button>
-        <a href="mailto:vagarthayoga@gmail.com">Email Girija</a>
+        <a className="link" href="mailto:vagarthayoga@gmail.com">
+          Email Girija
+        </a>
       </div>
     </main>
   );

@@ -3,43 +3,40 @@ import localFont from "next/font/local";
 import { headers } from "next/headers";
 import "./globals.css";
 
-const serif = localFont({
-  src: [
-    {
-      path: "../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
-  ],
-  variable: "--font-serif",
+// Gotu and Anek are both by Ek Type, Mumbai. Gotu draws Devanagari and Latin alike.
+const display = localFont({
+  src: "../../node_modules/@fontsource/gotu/files/gotu-latin-400-normal.woff2",
+  weight: "400",
+  variable: "--face-display",
   display: "swap",
-  adjustFontFallback: "Times New Roman",
 });
-const sans = localFont({
-  src: [
-    {
-      path: "../../node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../node_modules/@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2",
-      weight: "500",
-      style: "normal",
-    },
-  ],
-  variable: "--font-sans",
+const devanagari = localFont({
+  src: "../../node_modules/@fontsource/gotu/files/gotu-devanagari-400-normal.woff2",
+  weight: "400",
+  variable: "--face-devanagari",
   display: "swap",
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0900-097F, U+200C-200D" }],
+});
+const text = localFont({
+  src: "../../node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-wght-normal.woff2",
+  weight: "100 800",
+  variable: "--face-text",
+  display: "swap",
+});
+const textExtended = localFont({
+  src: "../../node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-ext-wght-normal.woff2",
+  weight: "100 800",
+  variable: "--face-text-extended",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0100-02BA, U+1E00-1E9F" }],
 });
 
 const title = "Vagartha Yoga | Personal Online Yoga with Girija";
 const description =
-  "One-to-one online yoga with Girija Jayashankar. Ask about regular, prenatal or postnatal practice, session details and availability.";
+  "Private online yoga with Girija Jayashankar, one student at a time. Regular, prenatal and postnatal classes. Your first class is free.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vagarthayoga.com"),
@@ -76,7 +73,7 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
 };
-export const viewport: Viewport = { themeColor: "#f6f3ea" };
+export const viewport: Viewport = { themeColor: "#fffefb" };
 
 const organization = {
   "@context": "https://schema.org",
@@ -86,6 +83,7 @@ const organization = {
   url: "https://vagarthayoga.com",
   logo: "https://vagarthayoga.com/apple-touch-icon.png",
   email: "vagarthayoga@gmail.com",
+  telephone: "+918971297242",
   description,
   sameAs: ["https://www.instagram.com/yogawithgirija/"],
   areaServed: ["India", "United Arab Emirates", "Canada", "United States"],
@@ -96,7 +94,12 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html
+      lang="en"
+      className={[display, devanagari, text, textExtended]
+        .map((face) => face.variable)
+        .join(" ")}
+    >
       <body>
         <script
           nonce={nonce}

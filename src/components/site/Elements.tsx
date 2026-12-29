@@ -1,43 +1,30 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
-export function Lotus() {
-  return (
-    <svg
-      width="36"
-      height="36"
-      viewBox="0 0 48 48"
-      fill="none"
-      aria-hidden="true"
-    >
-      <g
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M24 34C12 28 17 15 24 7c7 8 12 21 0 27Z" />
-        <path d="M24 34C12 35 5 25 6 18c10 0 17 7 18 16Zm0 0c12 1 19-9 18-16-10 0-17 7-18 16Z" />
-        <path d="M12 39h24" />
-      </g>
-    </svg>
-  );
-}
 
 export function Brand() {
   return (
     <Link className="brand" href="/" aria-label="Vagartha Yoga home">
-      <Lotus />
-      <span>
-        Vagartha <small>YOGA</small>
+      <span lang="sa" aria-hidden="true">
+        वागर्थ
       </span>
+      <span>Vagartha Yoga</span>
     </Link>
   );
 }
 
+/**
+ * A section of the home page, from any page. It is a plain anchor because
+ * next/link will not scroll back to a hash already in the address.
+ */
+export function HomeLink({
+  section,
+  ...rest
+}: { section: string } & React.ComponentProps<"a">) {
+  return <a {...rest} href={`/#${section}`} />;
+}
+
 export function BookLink({
-  children = "Enquire about a class",
-  practice = "general",
+  children = "Book a free class",
+  practice,
   className = "",
 }: {
   children?: React.ReactNode;
@@ -45,28 +32,34 @@ export function BookLink({
   className?: string;
 }) {
   return (
-    <a
+    <HomeLink
+      section="book"
       className={`button ${className}`}
-      href="#contact"
       data-practice={practice}
     >
       {children}
-      <ArrowRight size={18} aria-hidden="true" />
-    </a>
+    </HomeLink>
   );
 }
 
-export function TextLink({
-  href,
+/** Text the cloth weaves in gold. It stays readable as text if the cloth can’t run. */
+export function Woven({
   children,
+  className = "",
+  withdrawn = false,
 }: {
-  href: string;
-  children: React.ReactNode;
+  children: string;
+  className?: string;
+  withdrawn?: boolean;
 }) {
   return (
-    <a className="text-link" href={href}>
+    <span
+      className={`woven ${className}`}
+      lang="sa"
+      data-woven
+      data-withdrawn={withdrawn || undefined}
+    >
       {children}
-      <ArrowRight size={17} aria-hidden="true" />
-    </a>
+    </span>
   );
 }

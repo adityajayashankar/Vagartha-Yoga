@@ -1,4 +1,21 @@
-import { practiceNotes } from "./content";
+const practiceNotes = [
+  {
+    title: "Time to explain",
+    copy: "Let your teacher know where you are starting. You can ask questions before trying a movement.",
+  },
+  {
+    title: "Room to adjust",
+    copy: "One-to-one teaching leaves space to pause and work through a posture together.",
+  },
+  {
+    title: "From your own space",
+    copy: "Meet Girija online. Ask about the setup and anything you will need before your first session.",
+  },
+  {
+    title: "A pace you can discuss",
+    copy: "Tell Girija what feels manageable. The conversation is part of the practice.",
+  },
+];
 
 export default function DayJourney() {
   return (

@@ -1,4 +1,37 @@
-# Production change map
+# Changes
+
+## 26 December 2026: meditation, breathing and reading
+
+| File | Change |
+| --- | --- |
+| `src/app/meditation`, `Sitting.tsx`, `src/lib/bell.ts` | Why meditate, a timed sitting with a bell, and eight ways to practise. |
+| `src/app/breathing`, `BreathingPractices.tsx`, `usePacer.ts` | Six breaths the cloth keeps time for. The home page's three breaths use the same pacer. |
+| `src/app/reading`, `src/content/*`, `SourceList.tsx` | Nine articles and a shelf of free books and studies. See [sources](sources.md). |
+| `Navbar.tsx`, `content.ts`, `Footer.tsx`, `Elements.tsx` | The menu now has Meditation, Breathing and Reading. “The name” and “How it begins” left the menu and stay on the page. Section links work from every page. |
+| `Sections.tsx`, `src/app/page.tsx` | A way in from the home page, after the three breaths. |
+| `src/photos`, `scripts/prepare-photos.mjs` | Three more photographs. See [artwork](artwork.md). |
+| `Photo.tsx`, `src/photos/sizes`, `next.config.ts` | Photo sizes are made ahead of time, and the Next.js image optimizer is off. See [validation](validation.md) for the hang this fixes. |
+| `src/app/sitemap.ts`, `src/lib/page-metadata.ts` | The new pages in search and share previews. |
+| `tests/meditation.spec.ts` | Layout, links, accessibility, the sitting, the bell and the pacer. |
+
+## December 2026: the cloth redesign
+
+| File | Change |
+| --- | --- |
+| `src/components/cloth/*` | The live cloth. See [artwork](artwork.md). |
+| `src/app/globals.css`, `src/app/layout.tsx` | New palette, type and layout. Gotu and Anek Latin added as packages. |
+| `src/components/site/Hero.tsx`, `Sections.tsx`, `Navbar.tsx`, `Footer.tsx`, `Elements.tsx`, `content.ts` | Rewritten for the new page. |
+| `src/components/site/Verse.tsx`, `ScrollText.tsx` | The meaning of the name. |
+| `src/components/site/Practices.tsx`, `Breathe.tsx`, `PauseMotion.tsx` | Three practices, three guided breaths, and the motion switch. |
+| `src/components/site/Booking.tsx`, `src/lib/booking.ts` | A fill-in-the-gaps letter that opens WhatsApp, with the visitor's hours converted to Indian time. |
+| `src/app/share`, `src/app/api/testimonial`, `ShareForm.tsx`, `src/lib/testimonial.ts` | The invitation page for students. See [student words](student-words.md). |
+| `src/lib/form-request.ts`, `src/lib/send-enquiry.ts` | The enquiry form's request checks and mail sending, now shared by both forms. |
+| `src/proxy.ts` | Leaves `/cloth` images out of the per-request HTML rules so that they can be cached. |
+| `tests/*` | New booking, cloth and testimonial specs; the website spec follows the new page. The specs for the old hero are in the ignored `artifacts/legacy-tests/handscroll-2026-12`. |
+
+No longer used, and kept for now: `src/components/handscroll`, `src/components/pixel-world`, `src/app/pixel-world.css`, `DayJourney.tsx`, the handscroll scripts, `gsap`, `@fontsource/cormorant-garamond` and `@fontsource/dm-sans`.
+
+## September 2026
 
 | File | Change |
 | --- | --- |
